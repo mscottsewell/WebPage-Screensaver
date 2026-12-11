@@ -1,112 +1,93 @@
-# WebView2 Web Page Screensaver for Windows
+# Web Page Screensaver for Windows
 
 <p align="center">
-  <strong>Display web pages as your Windows PC screensaver with Microsoft Edge WebView2</strong>
+  <strong>Turn web pages into a customizable Windows screensaver, powered by Microsoft Edge WebView2.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muro-dot/Webview2_WebPage_Screensaver_for_Windows/releases/latest"><img src="https://img.shields.io/github/v/release/muro-dot/Webview2_WebPage_Screensaver_for_Windows?color=blue&label=Latest%20Release" alt="Latest Release"></a>
-  <a href="https://github.com/muro-dot/Webview2_WebPage_Screensaver_for_Windows/releases"><img src="https://img.shields.io/github/downloads/muro-dot/Webview2_WebPage_Screensaver_for_Windows/total?color=blueviolet&logo=github&label=Downloads" alt="Total Downloads"></a>
-  <a href="https://github.com/muro-dot/Webview2_WebPage_Screensaver_for_Windows/releases/latest"><img src="https://img.shields.io/badge/Download-Release%20ZIP-success?logo=windows" alt="Download Release"></a>
-  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-orange" alt="License"></a>
+  <a href="https://github.com/mscottsewell/WebPage-Screensaver"><img src="https://img.shields.io/github/stars/mscottsewell/WebPage-Screensaver?style=social" alt="GitHub stars"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-orange" alt="MIT License"></a>
 </p>
 
----
-
-A Fork of the old archived project [ZenProjects/Chromium-Web-Page-Screensaver](https://github.com/ZenProjects/Chromium-Web-Page-Screensaver) that uses **Microsoft Edge WebView2 (Chromium)** in place of the [CefSharp WinForms](https://github.com/cefsharp/CefSharp) to display web pages as your screensaver.
+Configure one or more web pages and display them as a screensaver. This repository is the maintained project home for **Web Page Screensaver**.
 
 ## Features
 
-- **Modern WebView2 Engine**: Chromium-based rendering with low resource usage.
-- **Audio Mute**: Automatic sound muting during screensaver playback.
-- **InPrivate Browsing** (on by default): Privacy mode leaving no browsing history, cache, or cookies.
-- **Clock HUD Overlay**: Floating digital clock with 4 selectable screen corners.
-- **Offline Digital Clock**: Graceful fallback neon clock when disconnected or page errors.
-- **Live Web Preview**: Test URLs and display settings directly in the settings window.
-- **Display Zoom Scaling**: Custom zoom levels (75%~200%) for 4K and QHD monitors.
-- **Config Backup & Restore**: Single-click JSON export and import for easy migration.
-- **Auto Update Notification**: Non-intrusive badge when newer GitHub releases are published.
-- **Multi-Monitor Modes**: Span (Composite), Mirror (Clone), and Separate (Per-monitor URLs).
-- **Custom Per-URL Duration**: Individual display times via `URL|seconds` format.
-- **System Theme Sync**: Real-time Light and Dark mode switching with Windows theme.
-- **Multi-language Support**: Follows your Windows display language (Korean or English; other languages fall back to English), with an instant English/Korean toggle.
+- **Per-display playlists**: Configure different URLs, rotation intervals, and zoom settings for each monitor.
+- **Multi-monitor layouts**: Span one screensaver across the desktop, mirror the same playlist on each display, or configure displays separately.
+- **Flexible rotation**: Set a display interval, optionally shuffle pages, or add a per-page duration with `URL|seconds`.
+- **Privacy by default**: InPrivate browsing is enabled by default; audio is muted by default.
+- **Activity control**: Choose whether mouse or keyboard activity closes the screensaver; Escape remains an exit shortcut.
+- **Clock options**: Add a clock overlay in any corner, with a built-in clock fallback when a page cannot load.
+- **Preview and settings backup**: Preview a selected page and export or import settings as JSON.
+- **Windows-aware interface**: The settings UI follows the Windows light/dark theme and display language (English or Korean); unsupported languages use English.
+- **Responsive settings window**: DPI-aware layout adapts to the available screen space.
 
-## Dependencies
+## Requirements
 
-- [.NET Framework v4.8+](https://dotnet.microsoft.com/ko-kr/download/dotnet-framework/net48)
-- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
-- Windows 11 & up
+- Windows 11 or later
+- [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48)
+- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
-## Download and Install
+## Download and install
 
-- Download the ***[Latest WebView2 Web Screensaver binary](https://github.com/muro-dot/Webview2_WebPage_Screensaver_for_Windows/releases/latest)***
-- Unzip it to a permanent directory
-- Find `Webview2_WebPage_Screensaver.scr` in the unziped directory, right click it
-- Select `Install` to install, or `Test` to test it out without installing it
-- If installing it, the windows `Screen Saver Settings` dialog will pop up with the correct screen saver already selected
-- Use the `Settings...` button in the same dialog to change the web page(s) list displayed by the screen saver
+1. Download [Webview2_WebPage_Screensaver.zip](https://github.com/mscottsewell/WebPage-Screensaver/releases/download/v1.0.7-fork.1/Webview2_WebPage_Screensaver.zip) from the [v1.0.7-fork.1 release](https://github.com/mscottsewell/WebPage-Screensaver/releases/tag/v1.0.7-fork.1), not the automatically generated source archive.
+2. Extract the entire ZIP to a permanent folder, keeping the supporting files alongside `Webview2_WebPage_Screensaver.scr`. Right-click the `.scr` file and select **Install** or **Test**.
+3. Use **Settings...** in Windows Screen Saver Settings to configure the pages and display options.
 
-## Build 
+## Build from source
 
-- Clone the source repository
-- Open the `.sln` project file with Visual Studio (Tested with VS 2026).
-- Restore NuGet packages to download the `Microsoft.Web.WebView2` dependency.
-- Build in `Release` with `Any CPU` or `x64` mode
-- Find `Webview2_WebPage_Screensaver.scr` in `bin/Release`
-- Right click the `.scr` file, select `Install` to install, or `Test` to test it out
-- Use the `Settings...` button to configure your custom URLs.
+1. Clone this repository: `https://github.com/mscottsewell/WebPage-Screensaver.git`
+2. Open `Webview2_WebPage_Screensaver.sln` in Visual Studio with the .NET desktop development workload installed.
+3. Restore the NuGet packages.
+4. Build the `Release` configuration for `Any CPU` or `x64`.
+5. Find `Webview2_WebPage_Screensaver.scr` in `bin\Release`.
 
-### Preview (Dark Mode / Light Mode)
+### Settings preview
 
-| Dark Mode | Light Mode |
+| Dark mode | Light mode |
 | :---: | :---: |
-| <img width="420" alt="Dark Mode" src="assets/screenshot_dark.png" /> | <img width="420" alt="Light Mode" src="assets/screenshot_light.png" /> |
+| <img width="420" alt="Settings in dark mode" src="assets/screenshot_dark.png" /> | <img width="420" alt="Settings in light mode" src="assets/screenshot_light.png" /> |
 
-# WebView2 웹 페이지 화면 보호기 for Windows (Web Page Screensaver for Windows)
+## 한국어
 
-이 프로젝트는 오래된 [ZenProjects/Chromium-Web-Page-Screensaver](https://github.com/ZenProjects/Chromium-Web-Page-Screensaver) 프로젝트를 포크하여 개선한 버전입니다. 기존의 [CefSharp WinForms](https://github.com/cefsharp/CefSharp) 대신 **Microsoft Edge WebView2 (Chromium)** 엔진을 사용하여 웹 페이지를 화면 보호기로 부드럽고 선명하게 출력합니다.
+Microsoft Edge WebView2를 사용하여 웹 페이지를 Windows 화면 보호기로 표시합니다. 이 저장소가 **Web Page Screensaver**의 유지 관리 프로젝트입니다.
 
-## 주요 기능
+### 주요 기능
 
-- **최신 WebView2 엔진**: 크로미움 기반의 고성능 및 저메모리 웹 렌더링.
-- **오디오 자동 음소거**: 화면보호기 실행 시 웹페이지 미디어 소리 차단.
-- **시크릿 모드 (InPrivate)** (기본 사용): 방문 기록, 캐시, 쿠키를 남기지 않는 안전 모드.
-- **시계 HUD 오버레이**: 4개 모서리 위치 선택이 가능한 반투명 시계 위젯.
-- **오프라인 시계 폴백**: 네트워크 단절 또는 오류 시 네온 디지털 시계 전환.
-- **실시간 웹 미리보기**: 설정창에서 URL과 화면 상태 즉시 확인.
-- **화면 배율 조절**: 4K 및 QHD 고해상도 환경 맞춤 줌(75%~200%) 지원.
-- **설정 원클릭 백업/복원**: JSON 파일 기반의 설정 내보내기 및 가져오기.
-- **업데이트 자동 감지**: 최신 릴리스 출시 시 상단 알림 뱃지 표시.
-- **다중 모니터 지원**: 전체 통합(Span), 복제(Mirror), 모니터별 개별 설정(Separate).
-- **URL별 개별 시간 설정**: `URL|초` 형식으로 사이트별 가변 표시 시간 지원.
-- **Windows 테마 연동**: 시스템 라이트/다크 모드 실시간 자동 전환.
-- **다국어 지원**: Windows 표시 언어를 자동으로 따르며(한국어/영어, 그 외 언어는 영어), 한국어와 영어 실시간 전환 가능.
+- **모니터별 재생 목록**: 각 모니터에 표시할 URL, 전환 간격, 확대/축소를 개별 설정할 수 있습니다.
+- **다중 모니터 레이아웃**: 전체 화면 연결(Span), 동일 화면 복제(Mirror), 모니터별 개별 설정(Separate)을 지원합니다.
+- **유연한 페이지 전환**: 전환 간격과 무작위 순서를 설정하고, `URL|초` 형식으로 페이지별 표시 시간을 지정할 수 있습니다.
+- **기본 개인정보 보호**: InPrivate 브라우징과 오디오 음소거가 기본으로 켜져 있습니다.
+- **사용자 입력 처리**: 마우스나 키보드 입력 시 화면 보호기를 종료할지 설정할 수 있으며, Esc 키로 언제든 종료할 수 있습니다.
+- **시계 기능**: 화면 모서리 네 곳 중 원하는 위치에 시계를 표시하고, 웹 페이지를 불러오지 못할 때 기본 시계를 표시합니다.
+- **미리보기 및 설정 백업**: 페이지 미리보기와 JSON 설정 내보내기/가져오기를 지원합니다.
+- **Windows 환경 연동**: 설정 화면이 Windows 라이트/다크 테마와 표시 언어를 따릅니다. 한국어가 아니면 영어를 사용합니다.
+- **화면 크기 대응**: DPI와 화면 작업 영역에 맞춰 설정 창 레이아웃을 조정합니다.
 
-## 요구 사항
+### 요구 사항
 
-- [.NET Framework v4.8+](https://dotnet.microsoft.com/ko-kr/download/dotnet-framework/net48)
-- [Microsoft Edge WebView2 런타임](https://developer.microsoft.com/en-us/microsoft-edge/webview2/ "WebView2 Runtime")
-- Windows 11 이상 (권장)
+- Windows 11 이상
+- [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48)
+- [Microsoft Edge WebView2 런타임](https://developer.microsoft.com/microsoft-edge/webview2/)
 
-## 다운로드 및 설치 방법
+### 다운로드 및 설치
 
-- ***[최신 WebView2 화면 보호기 실행 파일 다운로드](https://github.com/muro-dot/Webview2_WebPage_Screensaver_for_Windows/releases/latest)***
-- 다운로드한 압축 파일을 원하는 폴더(예: `C:\Program Files\WebScreensaver`)에 풉니다.
-- 폴더 내의 `Webview2_WebPage_Screensaver.scr` 파일을 마우스 우클릭합니다.
-- **'설치'**를 선택하여 시스템에 등록하거나, **'테스트'**를 눌러 즉시 실행해 볼 수 있습니다.
-- 설치 후 나타나는 '화면 보호기 설정' 창에서 **'설정...'** 버튼을 눌러 출력할 웹 페이지 주소를 변경할 수 있습니다.
+1. [v1.0.7-fork.1 릴리스](https://github.com/mscottsewell/WebPage-Screensaver/releases/tag/v1.0.7-fork.1)에서 자동 생성된 소스 코드 압축 파일이 아닌 [Webview2_WebPage_Screensaver.zip](https://github.com/mscottsewell/WebPage-Screensaver/releases/download/v1.0.7-fork.1/Webview2_WebPage_Screensaver.zip)을 다운로드합니다.
+2. ZIP 전체를 계속 사용할 폴더에 풉니다. `Webview2_WebPage_Screensaver.scr`과 지원 파일을 같은 폴더에 두고, `.scr` 파일을 마우스 오른쪽 버튼으로 클릭해 **설치** 또는 **테스트**를 선택합니다.
+3. Windows 화면 보호기 설정에서 **설정...** 버튼을 눌러 웹 페이지와 화면 옵션을 구성합니다.
 
-## 빌드 방법 (개발자용)
+### 소스 코드 빌드
 
-- 소스 코드를 클론(Clone)합니다.
-- Visual Studio로 `.sln` 솔루션 파일을 엽니다 (VS 2026 권장).
-- **NuGet 패키지 복원**을 통해 `Microsoft.Web.WebView2` 의존성을 다운로드합니다.
-- 빌드 구성을 `Release`, 플랫폼을 `Any CPU` 또는 `x64`로 설정하여 빌드합니다.
-- `bin/Release` 폴더에 생성된 `Webview2_WebPage_Screensaver.scr` 파일을 우클릭하여 설치 및 사용합니다.
+1. 저장소를 복제합니다: `https://github.com/mscottsewell/WebPage-Screensaver.git`
+2. Visual Studio에서 `Webview2_WebPage_Screensaver.sln`을 엽니다. .NET 데스크톱 개발 워크로드가 필요합니다.
+3. NuGet 패키지를 복원합니다.
+4. `Release` 구성과 `Any CPU` 또는 `x64` 플랫폼으로 빌드합니다.
+5. `bin\Release` 폴더에서 `Webview2_WebPage_Screensaver.scr` 파일을 확인합니다.
 
-### 테마 미리보기 (Dark Mode / Light Mode)
+### 설정 화면 미리보기
 
-| 다크 모드 (Dark Mode) | 라이트 모드 (Light Mode) |
+| 다크 모드 | 라이트 모드 |
 | :---: | :---: |
-| <img width="420" alt="Dark Mode" src="assets/screenshot_ko_dark.png" /> | <img width="420" alt="Light Mode" src="assets/screenshot_ko_light.png" /> |
+| <img width="420" alt="다크 모드 설정 화면" src="assets/screenshot_ko_dark.png" /> | <img width="420" alt="라이트 모드 설정 화면" src="assets/screenshot_ko_light.png" /> |
 

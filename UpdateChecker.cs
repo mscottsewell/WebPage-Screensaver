@@ -23,8 +23,9 @@ namespace Web_Page_Screensaver
     /// </summary>
     public static class UpdateChecker
     {
-        private const string REPO_OWNER = "muro-dot";
-        private const string REPO_NAME = "Webview2_WebPage_Screensaver_for_Windows";
+        private const string RepositorySlug = "mscottsewell/WebPage-Screensaver";
+        internal const string RepositoryUrl = "https://github.com/" + RepositorySlug;
+        internal const string ReleasesUrl = RepositoryUrl + "/releases";
 
         /// <summary>
         /// 현재 실행 중인 어셈블리의 실제 버전을 동적으로 반환합니다 (단일 진실 공급원)
@@ -52,7 +53,7 @@ namespace Web_Page_Screensaver
                     // TLS 1.2+ 강제 설정 (GitHub API 요구사항)
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 
-                    string apiUrl = $"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}/releases/latest";
+                    string apiUrl = $"https://api.github.com/repos/{RepositorySlug}/releases/latest";
                     var request = (HttpWebRequest)WebRequest.Create(apiUrl);
                     request.UserAgent = "Webview2-Screensaver-UpdateChecker";
                     request.Timeout = 4000; // 4초 타임아웃
